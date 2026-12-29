@@ -2493,13 +2493,22 @@ export default function Sandbox() {
             <a href="https://picsum.photos/" target="_blank" rel="noopener">
               Lorem Picsum
             </a>
-            . Videos and audio are extracted from{' '}
+            . Video and audio excerpts are from{' '}
             <a
               href="https://en.wikipedia.org/wiki/Big_Buck_Bunny"
               target="_blank"
               rel="noopener"
             >
               Big Buck Bunny
+            </a>{' '}
+            by Blender Foundation, © 2008 Blender Foundation /
+            www.bigbuckbunny.org, licensed under{' '}
+            <a
+              href="https://creativecommons.org/licenses/by/3.0/"
+              target="_blank"
+              rel="noopener"
+            >
+              Creative Commons Attribution 3.0
             </a>
             .
           </p>

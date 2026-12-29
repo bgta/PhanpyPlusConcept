@@ -52,6 +52,109 @@ const paginationPrevSelector =
 const paginationNextSelector =
   '.timeline-pagination button[data-pagination-trigger="next"]';
 const itemsSelector = '.timeline-item, .timeline-item-alt';
+const MASONRY_ROW_SIZE = 8;
+const MASONRY_ROW_GAP = 8;
+
+function observeStableMasonry(list) {
+  const placements = new Map();
+  const getColumnCount = () =>
+    window.matchMedia('(min-width: 1600px)').matches ? 3 : 2;
+  let columnCount = getColumnCount();
+  let layoutTimer;
+
+  const layout = () => {
+    layoutTimer = undefined;
+    const items = Array.from(list.children).filter(
+      (item) => item.tagName === 'LI',
+    );
+    const itemSet = new Set(items);
+    for (const item of placements.keys()) {
+      if (!itemSet.has(item)) {
+        placements.delete(item);
+        resizeObserver.unobserve(item);
+      }
+    }
+
+    const rowByColumn = Array(columnCount).fill(0);
+    items.forEach((item) => {
+      const height = item.getBoundingClientRect().height;
+      let placement = placements.get(item);
+      if (!placement) {
+        placement = { column: -1, height };
+        placements.set(item, placement);
+        resizeObserver.observe(item);
+      } else if (height > 0) {
+        placement.height = height;
+      }
+
+      const rowSpan = Math.max(
+        1,
+        Math.ceil(
+          (placement.height + MASONRY_ROW_GAP) /
+            (MASONRY_ROW_SIZE + MASONRY_ROW_GAP),
+        ),
+      );
+
+      if (item.classList.contains('timeline-item-carousel')) {
+        const startRow = Math.max(...rowByColumn);
+        item.style.gridColumn = '1 / -1';
+        item.style.gridRow = `${startRow + 1} / span ${rowSpan}`;
+        rowByColumn.fill(startRow + rowSpan);
+        return;
+      }
+
+      if (placement.column < 0 || placement.column >= columnCount) {
+        placement.column = rowByColumn.indexOf(Math.min(...rowByColumn));
+      }
+      const startRow = rowByColumn[placement.column];
+      item.style.gridColumn = `${placement.column + 1}`;
+      item.style.gridRow = `${startRow + 1} / span ${rowSpan}`;
+      rowByColumn[placement.column] += rowSpan;
+    });
+  };
+
+  const scheduleLayout = () => {
+    if (layoutTimer === undefined) {
+      layoutTimer = window.setTimeout(layout, 0);
+    }
+  };
+
+  const resizeObserver = new ResizeObserver((entries) => {
+    entries.forEach(({ target, borderBoxSize }) => {
+      const height =
+        borderBoxSize?.[0]?.blockSize ?? target.getBoundingClientRect().height;
+      const placement = placements.get(target);
+      if (placement && height > 0) placement.height = height;
+    });
+    scheduleLayout();
+  });
+  const mutationObserver = new MutationObserver(scheduleLayout);
+  mutationObserver.observe(list, { childList: true });
+
+  const columnMedia = window.matchMedia('(min-width: 1600px)');
+  const onColumnMediaChange = () => {
+    const nextColumnCount = getColumnCount();
+    if (nextColumnCount === columnCount) return;
+    columnCount = nextColumnCount;
+    placements.forEach((placement) => {
+      placement.column = -1;
+    });
+    scheduleLayout();
+  };
+  columnMedia.addEventListener('change', onColumnMediaChange);
+  layout();
+
+  return () => {
+    mutationObserver.disconnect();
+    resizeObserver.disconnect();
+    columnMedia.removeEventListener('change', onColumnMediaChange);
+    if (layoutTimer !== undefined) clearTimeout(layoutTimer);
+    placements.forEach((_, item) => {
+      item.style.gridColumn = '';
+      item.style.gridRow = '';
+    });
+  };
+}
 
 // Standalone hotkey hooks for timeline navigation
 export function useJHotkeys(scrollableRef) {
@@ -256,11 +359,43 @@ function Timeline({
   const [showNew, setShowNew] = useState(false);
   const [visible, setVisible] = useState(true);
   const scrollableRef = useRef();
+  const timelineListRef = useRef();
+  const [stableMasonryEnabled, setStableMasonryEnabled] = useState(false);
 
   console.debug('RENDER Timeline', id, refresh);
   __BENCHMARK.start(`timeline-${id}-load`);
 
   const mediaFirst = useMemo(() => isMediaFirstInstance(), []);
+
+  useEffect(() => {
+    if (id !== 'home') return;
+    const desktopMedia = window.matchMedia('(min-width: 1280px)');
+    const updateMode = () => {
+      setStableMasonryEnabled(
+        desktopMedia.matches &&
+          document.body.classList.contains('google-plus-masonry'),
+      );
+    };
+    const bodyObserver = new MutationObserver(updateMode);
+    bodyObserver.observe(document.body, {
+      attributes: true,
+      attributeFilter: ['class'],
+    });
+    desktopMedia.addEventListener('change', updateMode);
+    updateMode();
+    return () => {
+      bodyObserver.disconnect();
+      desktopMedia.removeEventListener('change', updateMode);
+    };
+  }, [id]);
+
+  useEffect(() => {
+    const list = timelineListRef.current;
+    if (id !== 'home' || !stableMasonryEnabled || items.length === 0 || !list) {
+      return;
+    }
+    return observeStableMasonry(list);
+  }, [id, stableMasonryEnabled, items.length > 0]);
 
   const allowGrouping = view !== 'media';
   const loadItemsTS = useRef(0); // Ensures only one loadItems at a time
@@ -601,7 +736,12 @@ function Timeline({
           )}
           {!!items.length ? (
             <>
-              <ul class={`timeline ${view ? `timeline-${view}` : ''}`}>
+              <ul
+                ref={timelineListRef}
+                class={`timeline ${view ? `timeline-${view}` : ''} ${
+                  stableMasonryEnabled ? 'timeline-stable-masonry' : ''
+                }`}
+              >
                 {items.map((status) => (
                   <TimelineItem
                     status={status}

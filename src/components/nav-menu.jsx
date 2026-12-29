@@ -194,6 +194,30 @@ function NavMenu(props) {
               <Trans>Home</Trans>
             </span>
           </MenuLink>
+          <MenuLink to={`/${instance}/trending`}>
+            <Icon icon="chart" size="l" />{' '}
+            <span>
+              <Trans>Explore</Trans>
+            </span>
+          </MenuLink>
+          <MenuLink to="/fh">
+            <Icon icon="hashtag" size="l" />{' '}
+            <span>
+              <Trans>Topics</Trans>
+            </span>
+          </MenuLink>
+          <MenuLink to="/search">
+            <Icon icon="group" size="l" />{' '}
+            <span>
+              <Trans>People</Trans>
+            </span>
+          </MenuLink>
+          <MenuLink to={`/${instance}/p/l`}>
+            <Icon icon="building" size="l" />{' '}
+            <span>
+              <Trans context="timeline navigation">Local</Trans>
+            </span>
+          </MenuLink>
           {authenticated ? (
             <>
               {showFollowing && (

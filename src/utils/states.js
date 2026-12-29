@@ -80,7 +80,7 @@ const states = proxy({
     autoRefresh: false,
     shortcutsViewMode: null,
     shortcutsColumnsMode: false,
-    boostsCarousel: true,
+    boostsCarousel: false,
     contentTranslation: true,
     contentTranslationTargetLanguage: null,
     contentTranslationHideLanguages: [],
@@ -117,7 +117,7 @@ export function initStates() {
     states.settings.shortcutsColumnsMode = true;
   }
   states.settings.boostsCarousel =
-    store.account.get('settings-boostsCarousel') ?? true;
+    store.account.get('settings-boostsCarousel') ?? false;
   states.settings.contentTranslation =
     store.account.get('settings-contentTranslation') ?? true;
   states.settings.contentTranslationTargetLanguage =

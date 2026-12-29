@@ -930,7 +930,12 @@ test.describe('Keyboard Shortcuts', () => {
     test('11.2 Shift+k skips carousel items', async ({ page }) => {
       await setupHomeWithPosts(page, createBoostPosts());
       await expect(page.locator('.timeline-item-alt')).toHaveCount(4);
-      await page.locator('.timeline-item').nth(4).press('Shift+k');
+      const item = page.locator('.timeline-item').nth(4);
+      await item.evaluate((element) =>
+        element.scrollIntoView({ block: 'nearest', behavior: 'instant' }),
+      );
+      await item.focus();
+      await item.press('Shift+k');
       await expect
         .poll(() => getFocusedTimelineItem(page))
         .toEqual({ index: 3, isCarouselItem: false });

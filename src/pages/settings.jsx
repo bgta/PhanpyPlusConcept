@@ -61,6 +61,9 @@ function Settings({ onClose }) {
   const systemTargetLanguageText = localeCode2Text(systemTargetLanguage);
   const currentTextSize = store.local.get('textSize') || DEFAULT_TEXT_SIZE;
   const currentTimeFormat = store.local.get('timeFormat') || 'auto';
+  const [googlePlusMasonry, setGooglePlusMasonry] = useState(
+    () => store.local.get('googlePlusMasonry') !== 'false',
+  );
 
   const [prefs, setPrefs] = useState(getPreferences());
   const { masto, authenticated, instance } = api();
@@ -306,6 +309,26 @@ function Settings({ onClose }) {
         </section>
         <section>
           <ul class="checkbox-list">
+            <li class="block">
+              <label>
+                <input
+                  type="checkbox"
+                  checked={googlePlusMasonry}
+                  onChange={(e) => {
+                    const enabled = e.target.checked;
+                    setGooglePlusMasonry(enabled);
+                    store.local.set('googlePlusMasonry', enabled);
+                    document.body.classList.toggle(
+                      'google-plus-masonry',
+                      enabled,
+                    );
+                  }}
+                />
+                <span>
+                  <Trans>Use Masonry layout on desktop</Trans>
+                </span>
+              </label>
+            </li>
             <li class="block">
               <label>
                 <input
@@ -962,6 +985,63 @@ function Settings({ onClose }) {
           <Trans>About</Trans>
         </h3>
         <section>
+          <div
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              gap: 8,
+              lineHeight: 1.4,
+              alignItems: 'center',
+              marginTop: 8,
+            }}
+          >
+            <img
+              src="/logo-plus.svg"
+              alt=""
+              width="64"
+              height="64"
+              style={{ aspectRatio: '1/1' }}
+            />
+            <div>
+              <b>Phanpy+</b>
+              <br />
+              <Trans>An independent experimental fork of Phanpy.</Trans>
+            </div>
+          </div>
+          <p>
+            <Trans>
+              A Mastodon client concept exploring a Google+ inspired layout. It
+              is not affiliated with Google or the original Google+ service.
+            </Trans>
+          </p>
+          <p>
+            <a
+              href="https://github.com/bgta/PhanpyPlusConcept"
+              target="_blank"
+              rel="noopener"
+            >
+              <Trans>Phanpy+ source repository</Trans>
+            </a>
+            {' · '}
+            <a
+              href="https://github.com/bgta/PhanpyPlusConcept/blob/main/LICENSE"
+              target="_blank"
+              rel="noopener"
+            >
+              <Trans>MIT license</Trans>
+            </a>
+            {' · '}
+            <a
+              href="https://github.com/bgta/PhanpyPlusConcept#recursos-de-terceros"
+              target="_blank"
+              rel="noopener"
+            >
+              <Trans>Third-party assets and credits</Trans>
+            </a>
+          </p>
+          <h4>
+            <Trans>Based on Phanpy</Trans>
+          </h4>
           <div
             style={{
               display: 'flex',

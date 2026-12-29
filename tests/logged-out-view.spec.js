@@ -4,6 +4,25 @@ import { expect, test } from '@playwright/test';
 test('has welcome page', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#welcome')).toBeVisible();
+  await expect(page.locator('#welcome h1')).toHaveText('Phanpy+');
+  await expect(page).toHaveTitle('Phanpy+');
+  await expect(page.locator('#welcome .desc')).toContainText(
+    'Google+-inspired Masonry feed',
+  );
+  await expect(
+    page.getByRole('heading', { name: 'Google+-inspired Masonry feed' }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'One column on mobile' }),
+  ).toBeVisible();
+  await expect(page.locator('#device-showcase')).toHaveCount(0);
+  await expect(page.locator('#welcome .sections img')).toHaveCount(0);
+  await expect(page.locator('#welcome footer')).toContainText(
+    'independent experimental fork',
+  );
+  await expect(
+    page.getByRole('link', { name: 'Log in with Mastodon' }),
+  ).toBeVisible();
 });
 
 test('loads post page and works', async ({ page }) => {

@@ -170,7 +170,7 @@ export default defineConfig(({ command }) => {
                 },
                 {
                   property: 'og:description',
-                  content: 'Minimalistic opinionated Mastodon web client',
+                  content: 'Concepto de cliente Mastodon inspirado en Google+',
                 },
                 {
                   property: 'og:image',
@@ -242,29 +242,25 @@ export default defineConfig(({ command }) => {
           scope: './',
           name: CLIENT_NAME,
           short_name: CLIENT_NAME,
-          description: 'Minimalistic opinionated Mastodon web client',
+          description: 'Concepto de cliente Mastodon inspirado en Google+',
           // https://github.com/cheeaun/phanpy/issues/231
-          theme_color: undefined,
-          background_color: '#b7cdf9', // background for splash
+          theme_color: '#DB4437',
+          background_color: '#eeeeee',
           icons: [
             {
-              src: 'logo-192.png',
+              src: 'logo-plus-192.png',
               sizes: '192x192',
               type: 'image/png',
+              purpose: 'any',
             },
             {
-              src: 'logo-512.png',
+              src: 'logo-plus-512.png',
               sizes: '512x512',
               type: 'image/png',
+              purpose: 'any',
             },
             {
-              src: 'logo-monochrome-maskable-512.png',
-              sizes: '512x512',
-              type: 'image/png',
-              purpose: 'monochrome',
-            },
-            {
-              src: 'logo-maskable-512.png',
+              src: 'logo-plus-maskable-512.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'maskable',

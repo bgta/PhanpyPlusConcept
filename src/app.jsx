@@ -24,6 +24,7 @@ import './utils/toast-alert';
 
 import BackgroundService from './components/background-service';
 import ComposeButton from './components/compose-button';
+import GooglePlusSidebar from './components/google-plus-sidebar';
 import KeyboardShortcutsHelp from './components/keyboard-shortcuts-help';
 import Loader from './components/loader';
 import Modals from './components/modals';
@@ -425,6 +426,14 @@ function App() {
   useLingui();
 
   useEffect(() => {
+    const enabled = store.local.get('googlePlusMasonry') !== 'false';
+    document.body.classList.toggle('google-plus-masonry', enabled);
+    return () => {
+      document.body.classList.remove('google-plus-masonry');
+    };
+  }, []);
+
+  useEffect(() => {
     const instanceURL = store.local.get('instanceURL');
     const code = decodeURIComponent(
       (window.location.search.match(/code=([^&]+)/) || [, ''])[1],
@@ -667,6 +676,7 @@ function App() {
     <AuthProvider value={isLoggedIn}>
       <PrimaryRoutes />
       <SecondaryRoutes />
+      {isLoggedIn && <GooglePlusSidebar />}
       <Routes>
         <Route path="/:instance?/s/:id" element={<StatusRoute />} />
       </Routes>
@@ -791,6 +801,23 @@ function SecondaryRoutes() {
 
   return (
     <Routes location={backgroundLocation.current || location}>
+      <Route
+        path="/explorar"
+        element={<Navigate to={`/${api().instance}/trending`} replace />}
+      />
+      <Route
+        path="/temas"
+        element={
+          <AuthRoute>
+            <FollowedHashtags />
+          </AuthRoute>
+        }
+      />
+      <Route path="/personas" element={<Navigate to="/search" replace />} />
+      <Route
+        path="/comunidades"
+        element={<Navigate to={`/${api().instance}/p/l`} replace />}
+      />
       <Route
         path="/notifications"
         element={

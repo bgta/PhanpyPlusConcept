@@ -89,7 +89,7 @@ msgstr ""
 #: src/components/account-info.jsx:810
 #: src/components/account-info.jsx:838
 #: src/components/compose.jsx:2159
-#: src/pages/settings.jsx:389
+#: src/pages/settings.jsx:412
 #: src/utils/visibility-text.jsx:7
 msgid "Followers"
 msgstr "Followers"
@@ -150,7 +150,7 @@ msgstr "Go to account page"
 #. Infinitive form
 #. Infinitive form
 #: src/components/account-info.jsx:418
-#: src/components/timeline.jsx:692
+#: src/components/timeline.jsx:832
 #: src/components/timeline2.jsx:753
 #: src/pages/home.jsx:246
 #: src/pages/notifications.jsx:1092
@@ -265,7 +265,7 @@ msgstr ""
 #: src/components/status.jsx:2890
 #: src/pages/catchup.jsx:77
 #: src/pages/catchup.jsx:1602
-#: src/pages/settings.jsx:1508
+#: src/pages/settings.jsx:1588
 #: src/pages/year-in-posts.jsx:80
 #: src/pages/year-in-posts.jsx:1573
 msgid "Quotes"
@@ -276,7 +276,7 @@ msgstr "Quotes"
 #: src/pages/catchup.jsx:78
 #: src/pages/catchup.jsx:1601
 #: src/pages/catchup.jsx:2267
-#: src/pages/settings.jsx:1502
+#: src/pages/settings.jsx:1582
 #: src/pages/year-in-posts.jsx:81
 #: src/pages/year-in-posts.jsx:1210
 #: src/pages/year-in-posts.jsx:1579
@@ -336,7 +336,7 @@ msgstr "View post stats"
 #: src/pages/list.jsx:334
 #: src/pages/notifications.jsx:1136
 #: src/pages/scheduled-posts.jsx:288
-#: src/pages/settings.jsx:101
+#: src/pages/settings.jsx:104
 #: src/pages/status.jsx:1755
 msgid "Close"
 msgstr ""
@@ -436,7 +436,7 @@ msgid "Cloak mode enabled"
 msgstr ""
 
 #: src/components/boosts-carousel-info-sheet.jsx:24
-#: src/pages/settings.jsx:593
+#: src/pages/settings.jsx:616
 msgid "Boosts carousel"
 msgstr ""
 
@@ -552,7 +552,7 @@ msgstr "Mark as sensitive"
 #: src/components/collection-add-edit.jsx:186
 #: src/components/compose.jsx:2147
 #: src/pages/collection.jsx:690
-#: src/pages/settings.jsx:383
+#: src/pages/settings.jsx:406
 #: src/utils/visibility-text.jsx:4
 msgid "Public"
 msgstr ""
@@ -645,10 +645,11 @@ msgid "Max {maxItems} accounts"
 msgstr "Max {maxItems} accounts"
 
 #: src/components/columns.jsx:29
+#: src/components/google-plus-sidebar.jsx:50
 #: src/components/nav-menu.jsx:194
 #: src/components/shortcuts-settings.jsx:149
-#: src/components/timeline.jsx:569
-#: src/components/timeline.jsx:575
+#: src/components/timeline.jsx:704
+#: src/components/timeline.jsx:710
 #: src/components/timeline2.jsx:626
 #: src/components/timeline2.jsx:632
 #: src/pages/account-collections.jsx:139
@@ -669,7 +670,7 @@ msgid "Compose"
 msgstr ""
 
 #: src/components/compose-button.jsx:188
-#: src/components/nav-menu.jsx:290
+#: src/components/nav-menu.jsx:314
 #: src/pages/scheduled-posts.jsx:31
 #: src/pages/scheduled-posts.jsx:78
 msgid "Scheduled Posts"
@@ -809,7 +810,7 @@ msgstr "Attachment #{i} failed"
 
 #: src/components/compose.jsx:1562
 #: src/components/status.jsx:2615
-#: src/components/timeline.jsx:1191
+#: src/components/timeline.jsx:1331
 msgid "Content warning"
 msgstr ""
 
@@ -852,28 +853,28 @@ msgstr "Posting on <0/>"
 #: src/components/compose.jsx:2080
 #: src/components/compose.jsx:2094
 #: src/components/status.jsx:1660
-#: src/pages/settings.jsx:396
+#: src/pages/settings.jsx:419
 msgid "Quote settings"
 msgstr "Quote settings"
 
 #: src/components/compose.jsx:2083
 #: src/components/quote-settings-sheet.jsx:82
 #: src/components/status.jsx:298
-#: src/pages/settings.jsx:431
+#: src/pages/settings.jsx:454
 msgid "Anyone can quote"
 msgstr "Anyone can quote"
 
 #: src/components/compose.jsx:2086
 #: src/components/quote-settings-sheet.jsx:85
 #: src/components/status.jsx:299
-#: src/pages/settings.jsx:434
+#: src/pages/settings.jsx:457
 msgid "Your followers can quote"
 msgstr "Your followers can quote"
 
 #: src/components/compose.jsx:2089
 #: src/components/quote-settings-sheet.jsx:88
 #: src/components/status.jsx:300
-#: src/pages/settings.jsx:437
+#: src/pages/settings.jsx:460
 msgid "Only you can quote"
 msgstr "Only you can quote"
 
@@ -882,14 +883,14 @@ msgid "Quotes can't be embedded in private mentions."
 msgstr "Quotes can't be embedded in private mentions."
 
 #: src/components/compose.jsx:2152
-#: src/components/nav-menu.jsx:377
+#: src/components/nav-menu.jsx:401
 #: src/components/shortcuts-settings.jsx:180
 #: src/utils/visibility-text.jsx:5
 msgid "Local"
 msgstr ""
 
 #: src/components/compose.jsx:2156
-#: src/pages/settings.jsx:386
+#: src/pages/settings.jsx:409
 #: src/utils/visibility-text.jsx:6
 msgid "Quiet public"
 msgstr "Quiet public"
@@ -972,7 +973,7 @@ msgid "Custom emojis are not available on this server."
 msgstr "Custom emojis are not available on this server."
 
 #: src/components/drafts.jsx:62
-#: src/pages/settings.jsx:945
+#: src/pages/settings.jsx:968
 msgid "Unsent drafts"
 msgstr ""
 
@@ -1036,14 +1037,14 @@ msgstr "Edit History Snapshots"
 #: src/components/edit-history-controls.jsx:35
 #: src/components/gif-picker-modal.jsx:208
 #: src/components/media-modal.jsx:502
-#: src/components/timeline.jsx:1104
+#: src/components/timeline.jsx:1244
 msgid "Previous"
 msgstr ""
 
 #: src/components/edit-history-controls.jsx:47
 #: src/components/gif-picker-modal.jsx:226
 #: src/components/media-modal.jsx:521
-#: src/components/timeline.jsx:1121
+#: src/components/timeline.jsx:1261
 msgid "Next"
 msgstr ""
 
@@ -1200,7 +1201,7 @@ msgstr ""
 
 #: src/components/generic-accounts.jsx:215
 #: src/components/quotes-modal.jsx:131
-#: src/components/timeline.jsx:657
+#: src/components/timeline.jsx:797
 #: src/pages/account-collections.jsx:229
 #: src/pages/list.jsx:353
 #: src/pages/notifications.jsx:1116
@@ -1212,7 +1213,7 @@ msgstr ""
 #: src/components/generic-accounts.jsx:220
 #: src/components/quote-chain-modal.jsx:163
 #: src/components/quotes-modal.jsx:135
-#: src/components/timeline.jsx:662
+#: src/components/timeline.jsx:802
 #: src/components/timeline2.jsx:731
 #: src/pages/search.jsx:559
 msgid "The end."
@@ -1236,6 +1237,68 @@ msgstr ""
 
 #: src/components/gif-picker-modal.jsx:243
 msgid "Error loading GIFs"
+msgstr ""
+
+#: src/components/google-plus-sidebar.jsx:43
+msgid "Primary navigation"
+msgstr "Primary navigation"
+
+#: src/components/google-plus-sidebar.jsx:53
+#: src/components/nav-menu.jsx:200
+msgid "Explore"
+msgstr "Explore"
+
+#: src/components/google-plus-sidebar.jsx:56
+#: src/components/nav-menu.jsx:206
+msgid "Topics"
+msgstr "Topics"
+
+#: src/components/google-plus-sidebar.jsx:59
+#: src/components/nav-menu.jsx:212
+msgid "People"
+msgstr "People"
+
+#: src/components/google-plus-sidebar.jsx:62
+#: src/components/nav-menu.jsx:218
+msgctxt "timeline navigation"
+msgid "Local"
+msgstr "Local"
+
+#: src/components/google-plus-sidebar.jsx:65
+#: src/components/nav-menu.jsx:248
+#: src/components/shortcuts-settings.jsx:54
+#: src/components/shortcuts-settings.jsx:162
+#: src/pages/filters.jsx:29
+#: src/pages/home.jsx:89
+#: src/pages/home.jsx:102
+#: src/pages/home.jsx:213
+#: src/pages/notifications.jsx:146
+#: src/pages/notifications.jsx:768
+msgid "Notifications"
+msgstr ""
+
+#: src/components/google-plus-sidebar.jsx:70
+#: src/components/nav-menu.jsx:262
+#: src/components/shortcuts-settings.jsx:67
+#: src/components/shortcuts-settings.jsx:204
+msgid "Profile"
+msgstr ""
+
+#: src/components/google-plus-sidebar.jsx:74
+#: src/components/nav-menu.jsx:494
+#: src/components/nav-menu.jsx:537
+#: src/components/shortcuts-settings.jsx:59
+#: src/components/shortcuts-settings.jsx:173
+#: src/pages/list.jsx:137
+#: src/pages/list.jsx:184
+#: src/pages/lists.jsx:20
+#: src/pages/lists.jsx:59
+msgid "Lists"
+msgstr ""
+
+#: src/components/google-plus-sidebar.jsx:85
+#: src/pages/settings.jsx:109
+msgid "Settings"
 msgstr ""
 
 #: src/components/import-accounts-selection.jsx:86
@@ -1296,7 +1359,7 @@ msgid "<0>{key1}</0> then <1>{key2}</1>"
 msgstr "<0>{key1}</0> then <1>{key2}</1>"
 
 #: src/components/keyboard-shortcuts-help.jsx:59
-#: src/components/nav-menu.jsx:399
+#: src/components/nav-menu.jsx:423
 #: src/pages/catchup.jsx:1774
 msgid "Keyboard shortcuts"
 msgstr ""
@@ -1393,7 +1456,7 @@ msgid "<0>Ctrl</0> + <1>Enter</1> or <2>⌘</2> + <3>Enter</3>"
 msgstr ""
 
 #: src/components/keyboard-shortcuts-help.jsx:163
-#: src/components/nav-menu.jsx:362
+#: src/components/nav-menu.jsx:386
 #: src/components/search-form.jsx:211
 #: src/components/shortcuts-settings.jsx:56
 #: src/components/shortcuts-settings.jsx:194
@@ -1706,7 +1769,7 @@ msgstr ""
 #: src/components/status-compact.jsx:81
 #: src/components/status.jsx:3743
 #: src/components/status.jsx:3818
-#: src/components/timeline.jsx:1180
+#: src/components/timeline.jsx:1320
 #: src/pages/catchup.jsx:81
 #: src/pages/catchup.jsx:2058
 msgid "Filtered"
@@ -1749,7 +1812,7 @@ msgstr ""
 msgid "New update available…"
 msgstr ""
 
-#: src/components/nav-menu.jsx:203
+#: src/components/nav-menu.jsx:227
 #: src/components/shortcuts-settings.jsx:150
 #: src/pages/following.jsx:23
 #: src/pages/following.jsx:156
@@ -1759,49 +1822,30 @@ msgctxt "section title"
 msgid "Following"
 msgstr "Following"
 
-#: src/components/nav-menu.jsx:210
+#: src/components/nav-menu.jsx:234
 #: src/components/shortcuts-settings.jsx:66
 #: src/components/shortcuts-settings.jsx:237
 #: src/pages/catchup.jsx:1027
-#: src/pages/welcome.jsx:154
 msgid "Catch-up"
 msgstr ""
 
-#: src/components/nav-menu.jsx:217
+#: src/components/nav-menu.jsx:241
 #: src/components/shortcuts-settings.jsx:65
 #: src/components/shortcuts-settings.jsx:156
 #: src/pages/home.jsx:258
 #: src/pages/mentions.jsx:25
 #: src/pages/mentions.jsx:256
 #: src/pages/notifications.jsx:989
-#: src/pages/settings.jsx:1494
+#: src/pages/settings.jsx:1574
 #: src/pages/trending.jsx:395
 msgid "Mentions"
 msgstr ""
 
-#: src/components/nav-menu.jsx:224
-#: src/components/shortcuts-settings.jsx:54
-#: src/components/shortcuts-settings.jsx:162
-#: src/pages/filters.jsx:29
-#: src/pages/home.jsx:89
-#: src/pages/home.jsx:102
-#: src/pages/home.jsx:213
-#: src/pages/notifications.jsx:146
-#: src/pages/notifications.jsx:768
-msgid "Notifications"
-msgstr ""
-
-#: src/components/nav-menu.jsx:227
+#: src/components/nav-menu.jsx:251
 msgid "New"
 msgstr ""
 
-#: src/components/nav-menu.jsx:238
-#: src/components/shortcuts-settings.jsx:67
-#: src/components/shortcuts-settings.jsx:204
-msgid "Profile"
-msgstr ""
-
-#: src/components/nav-menu.jsx:247
+#: src/components/nav-menu.jsx:271
 #: src/components/shortcuts-settings.jsx:61
 #: src/components/shortcuts-settings.jsx:225
 #: src/pages/bookmarks.jsx:15
@@ -1809,7 +1853,7 @@ msgstr ""
 msgid "Saved Posts"
 msgstr "Saved Posts"
 
-#: src/components/nav-menu.jsx:249
+#: src/components/nav-menu.jsx:273
 #: src/components/shortcuts-settings.jsx:61
 #: src/components/shortcuts-settings.jsx:225
 #: src/pages/bookmarks.jsx:15
@@ -1817,25 +1861,25 @@ msgstr "Saved Posts"
 msgid "Bookmarks"
 msgstr ""
 
-#: src/components/nav-menu.jsx:261
+#: src/components/nav-menu.jsx:285
 #: src/components/text-expander.jsx:213
 #: src/pages/year-in-posts.jsx:1307
 msgid "More…"
 msgstr ""
 
-#: src/components/nav-menu.jsx:270
+#: src/components/nav-menu.jsx:294
 #: src/components/shortcuts-settings.jsx:62
 #: src/components/shortcuts-settings.jsx:231
 #: src/pages/catchup.jsx:1600
 #: src/pages/catchup.jsx:2261
 #: src/pages/favourites.jsx:13
 #: src/pages/favourites.jsx:31
-#: src/pages/settings.jsx:1498
+#: src/pages/settings.jsx:1578
 #: src/pages/year-in-posts.jsx:1209
 msgid "Likes"
 msgstr ""
 
-#: src/components/nav-menu.jsx:277
+#: src/components/nav-menu.jsx:301
 #: src/pages/account-collections.jsx:67
 #: src/pages/account-collections.jsx:146
 #: src/pages/account-collections.jsx:168
@@ -1844,13 +1888,13 @@ msgstr ""
 msgid "Collections"
 msgstr "Collections"
 
-#: src/components/nav-menu.jsx:284
+#: src/components/nav-menu.jsx:308
 #: src/pages/followed-hashtags.jsx:15
 #: src/pages/followed-hashtags.jsx:45
 msgid "Followed Hashtags"
 msgstr ""
 
-#: src/components/nav-menu.jsx:298
+#: src/components/nav-menu.jsx:322
 #: src/pages/account-statuses.jsx:418
 #: src/pages/filters.jsx:60
 #: src/pages/filters.jsx:99
@@ -1858,57 +1902,57 @@ msgstr ""
 msgid "Filters"
 msgstr ""
 
-#: src/components/nav-menu.jsx:306
+#: src/components/nav-menu.jsx:330
 msgid "Muted users"
 msgstr ""
 
-#: src/components/nav-menu.jsx:314
+#: src/components/nav-menu.jsx:338
 msgid "Muted users…"
 msgstr ""
 
-#: src/components/nav-menu.jsx:321
+#: src/components/nav-menu.jsx:345
 msgid "Blocked users"
 msgstr ""
 
-#: src/components/nav-menu.jsx:329
+#: src/components/nav-menu.jsx:353
 msgid "Blocked users…"
 msgstr ""
 
-#: src/components/nav-menu.jsx:341
+#: src/components/nav-menu.jsx:365
 msgid "Accounts…"
 msgstr ""
 
-#: src/components/nav-menu.jsx:351
+#: src/components/nav-menu.jsx:375
 #: src/pages/login.jsx:33
 #: src/pages/login.jsx:227
 #: src/pages/status.jsx:1165
-#: src/pages/welcome.jsx:63
+#: src/pages/welcome.jsx:53
 msgid "Log in"
 msgstr ""
 
-#: src/components/nav-menu.jsx:369
+#: src/components/nav-menu.jsx:393
 #: src/components/shortcuts-settings.jsx:64
 #: src/components/shortcuts-settings.jsx:187
 #: src/pages/trending.jsx:455
 msgid "Trending"
 msgstr ""
 
-#: src/components/nav-menu.jsx:385
+#: src/components/nav-menu.jsx:409
 #: src/components/shortcuts-settings.jsx:180
 msgid "Federated"
 msgstr ""
 
-#: src/components/nav-menu.jsx:409
+#: src/components/nav-menu.jsx:433
 msgid "Shortcuts / Columns…"
 msgstr ""
 
-#: src/components/nav-menu.jsx:419
-#: src/components/nav-menu.jsx:433
+#: src/components/nav-menu.jsx:443
+#: src/components/nav-menu.jsx:457
 msgid "Settings…"
 msgstr ""
 
-#: src/components/nav-menu.jsx:468
-#: src/components/nav-menu.jsx:511
+#: src/components/nav-menu.jsx:492
+#: src/components/nav-menu.jsx:535
 #: src/components/shortcuts-settings.jsx:59
 #: src/components/shortcuts-settings.jsx:172
 #: src/pages/list.jsx:137
@@ -1918,24 +1962,13 @@ msgstr ""
 msgid "Custom Feeds"
 msgstr "Custom Feeds"
 
-#: src/components/nav-menu.jsx:470
-#: src/components/nav-menu.jsx:513
-#: src/components/shortcuts-settings.jsx:59
-#: src/components/shortcuts-settings.jsx:173
-#: src/pages/list.jsx:137
-#: src/pages/list.jsx:184
-#: src/pages/lists.jsx:20
-#: src/pages/lists.jsx:59
-msgid "Lists"
-msgstr ""
-
-#: src/components/nav-menu.jsx:480
+#: src/components/nav-menu.jsx:504
 #: src/components/shortcuts.jsx:36
 #: src/pages/list.jsx:158
 msgid "All Custom Feeds"
 msgstr "All Custom Feeds"
 
-#: src/components/nav-menu.jsx:482
+#: src/components/nav-menu.jsx:506
 #: src/components/shortcuts.jsx:38
 #: src/pages/list.jsx:160
 msgid "All Lists"
@@ -2338,12 +2371,12 @@ msgid "Continue unwrapping…"
 msgstr "Continue unwrapping…"
 
 #: src/components/quote-settings-sheet.jsx:37
-#: src/pages/settings.jsx:422
+#: src/pages/settings.jsx:445
 msgid "Quote settings updated"
 msgstr "Quote settings updated"
 
 #: src/components/quote-settings-sheet.jsx:47
-#: src/pages/settings.jsx:424
+#: src/pages/settings.jsx:447
 msgid "Failed to update quote settings"
 msgstr "Failed to update quote settings"
 
@@ -3474,27 +3507,27 @@ msgstr "{index}/{total}"
 msgid "{index}/X"
 msgstr "{index}/X"
 
-#: src/components/timeline.jsx:591
-#: src/pages/settings.jsx:1530
+#: src/components/timeline.jsx:726
+#: src/pages/settings.jsx:1610
 msgid "New posts"
 msgstr ""
 
 #. placeholder {0}: fItems.length
-#: src/components/timeline.jsx:727
+#: src/components/timeline.jsx:867
 msgid "{0, plural, one {# Boost} other {# Boosts}}"
 msgstr "{0, plural, one {# Boost} other {# Boosts}}"
 
-#: src/components/timeline.jsx:732
+#: src/components/timeline.jsx:872
 msgid "Pinned posts"
 msgstr "Pinned posts"
 
-#: src/components/timeline.jsx:788
-#: src/pages/settings.jsx:602
+#: src/components/timeline.jsx:928
+#: src/pages/settings.jsx:625
 msgid "About boosts carousel"
 msgstr "About boosts carousel"
 
 #. placeholder {0}: filterInfo.titlesStr
-#: src/components/timeline.jsx:1175
+#: src/components/timeline.jsx:1315
 msgid "<0>Filtered</0>: <1>{0}</1>"
 msgstr ""
 
@@ -4513,7 +4546,7 @@ msgid "{0, plural, one {Announcement} other {Announcements}}"
 msgstr ""
 
 #: src/pages/notifications.jsx:858
-#: src/pages/settings.jsx:1518
+#: src/pages/settings.jsx:1598
 msgid "Follow requests"
 msgstr ""
 
@@ -4728,312 +4761,336 @@ msgstr ""
 msgid "Enter your search term or paste a URL above to get started."
 msgstr ""
 
-#: src/pages/settings.jsx:106
-msgid "Settings"
-msgstr ""
-
-#: src/pages/settings.jsx:115
+#: src/pages/settings.jsx:118
 msgid "Appearance"
 msgstr ""
 
-#: src/pages/settings.jsx:193
-#: src/pages/settings.jsx:276
+#: src/pages/settings.jsx:196
+#: src/pages/settings.jsx:279
 msgid "Auto"
 msgstr ""
 
-#: src/pages/settings.jsx:204
+#: src/pages/settings.jsx:207
 msgid "Light"
 msgstr ""
 
-#: src/pages/settings.jsx:215
+#: src/pages/settings.jsx:218
 msgid "Dark"
 msgstr ""
 
-#: src/pages/settings.jsx:225
+#: src/pages/settings.jsx:228
 msgid "Text size"
 msgstr ""
 
-#: src/pages/settings.jsx:233
+#: src/pages/settings.jsx:236
 msgid "Display language"
 msgstr ""
 
-#: src/pages/settings.jsx:241
+#: src/pages/settings.jsx:244
 msgid "Volunteer translations"
 msgstr "Volunteer translations"
 
-#: src/pages/settings.jsx:250
+#: src/pages/settings.jsx:253
 msgid "Time format"
 msgstr "Time format"
 
-#: src/pages/settings.jsx:287
+#: src/pages/settings.jsx:290
 msgid "12-hour"
 msgstr "12-hour"
 
-#: src/pages/settings.jsx:298
+#: src/pages/settings.jsx:301
 msgid "24-hour"
 msgstr "24-hour"
 
-#: src/pages/settings.jsx:319
+#: src/pages/settings.jsx:328
+msgid "Use Masonry layout on desktop"
+msgstr "Use Masonry layout on desktop"
+
+#: src/pages/settings.jsx:342
 msgid "Keep navigation bars visible while scrolling"
 msgstr "Keep navigation bars visible while scrolling"
 
-#: src/pages/settings.jsx:333
+#: src/pages/settings.jsx:356
 msgid "Show username instead of display name on timeline posts"
 msgstr "Show username instead of display name on timeline posts"
 
-#: src/pages/settings.jsx:344
+#: src/pages/settings.jsx:367
 msgid "Posting"
 msgstr ""
 
-#: src/pages/settings.jsx:350
+#: src/pages/settings.jsx:373
 msgid "Default visibility"
 msgstr ""
 
-#: src/pages/settings.jsx:351
-#: src/pages/settings.jsx:397
-#: src/pages/settings.jsx:445
+#: src/pages/settings.jsx:374
+#: src/pages/settings.jsx:420
+#: src/pages/settings.jsx:468
 msgid "Synced"
 msgstr ""
 
-#: src/pages/settings.jsx:374
+#: src/pages/settings.jsx:397
 msgid "Default visibility updated"
 msgstr "Default visibility updated"
 
-#: src/pages/settings.jsx:376
+#: src/pages/settings.jsx:399
 msgid "Failed to update default visibility"
 msgstr "Failed to update default visibility"
 
-#: src/pages/settings.jsx:447
+#: src/pages/settings.jsx:470
 msgid "Synced to your server's settings. <0>Go to your server ({instance}) for more settings.</0>"
 msgstr "Synced to your server's settings. <0>Go to your server ({instance}) for more settings.</0>"
 
-#: src/pages/settings.jsx:464
+#: src/pages/settings.jsx:487
 msgid "Wellbeing"
 msgstr "Wellbeing"
 
-#: src/pages/settings.jsx:478
+#: src/pages/settings.jsx:501
 msgid "Hide Trending timeline"
 msgstr "Hide Trending timeline"
 
-#: src/pages/settings.jsx:492
+#: src/pages/settings.jsx:515
 msgid "Hide Local timeline"
 msgstr "Hide Local timeline"
 
-#: src/pages/settings.jsx:507
+#: src/pages/settings.jsx:530
 msgid "Hide Federated timeline"
 msgstr "Hide Federated timeline"
 
-#: src/pages/settings.jsx:521
+#: src/pages/settings.jsx:544
 msgid "Hide post metrics"
 msgstr "Hide post metrics"
 
-#: src/pages/settings.jsx:535
+#: src/pages/settings.jsx:558
 msgid "Hide profile metrics"
 msgstr "Hide profile metrics"
 
-#: src/pages/settings.jsx:549
+#: src/pages/settings.jsx:572
 msgid "Lowercase timeline post text"
 msgstr "Lowercase timeline post text"
 
-#: src/pages/settings.jsx:554
+#: src/pages/settings.jsx:577
 msgid "Only affects languages with letter case, like English."
 msgstr "Only affects languages with letter case, like English."
 
-#: src/pages/settings.jsx:565
+#: src/pages/settings.jsx:588
 msgid "Experiments"
 msgstr ""
 
-#: src/pages/settings.jsx:579
+#: src/pages/settings.jsx:602
 msgid "Auto refresh timeline posts"
 msgstr ""
 
-#: src/pages/settings.jsx:622
+#: src/pages/settings.jsx:645
 msgid "Post translation"
 msgstr ""
 
-#: src/pages/settings.jsx:634
+#: src/pages/settings.jsx:657
 msgid "Translate to "
 msgstr "Translate to "
 
-#: src/pages/settings.jsx:645
+#: src/pages/settings.jsx:668
 msgid "System language ({systemTargetLanguageText})"
 msgstr ""
 
 #. placeholder {0}: snapStates.settings.contentTranslationHideLanguages .length
-#: src/pages/settings.jsx:671
+#: src/pages/settings.jsx:694
 msgid "{0, plural, =0 {Hide \"Translate\" button for:} other {Hide \"Translate\" button for (#):}}"
 msgstr ""
 
-#: src/pages/settings.jsx:726
+#: src/pages/settings.jsx:749
 msgid "Note: This feature uses external translation services, powered by <0>{TRANSLATION_API_NAME}</0>."
 msgstr "Note: This feature uses external translation services, powered by <0>{TRANSLATION_API_NAME}</0>."
 
-#: src/pages/settings.jsx:754
+#: src/pages/settings.jsx:777
 msgid "Auto inline translation"
 msgstr ""
 
-#: src/pages/settings.jsx:758
+#: src/pages/settings.jsx:781
 msgid "Automatically show translation for posts in timeline. Only works for <0>short</0> posts without content warning, media and poll."
 msgstr ""
 
-#: src/pages/settings.jsx:780
+#: src/pages/settings.jsx:803
 msgid "Paginated timeline (beta)"
 msgstr "Paginated timeline (beta)"
 
-#: src/pages/settings.jsx:785
+#: src/pages/settings.jsx:808
 msgid "Manual pagination of timeline posts instead of infinite scrolling. Only works for Home/Following timeline for now. Auto refresh and boosts carousel will not work when this is enabled."
 msgstr "Manual pagination of timeline posts instead of infinite scrolling. Only works for Home/Following timeline for now. Auto refresh and boosts carousel will not work when this is enabled."
 
-#: src/pages/settings.jsx:806
+#: src/pages/settings.jsx:829
 msgid "GIF Picker for composer"
 msgstr ""
 
-#: src/pages/settings.jsx:811
+#: src/pages/settings.jsx:834
 msgid "Note: This feature uses external GIF search service, powered by <0>GIPHY</0>. G-rated (suitable for viewing by all ages), tracking parameters are stripped, referrer information is omitted from requests, but search queries and IP address information will still reach their servers."
 msgstr ""
 
-#: src/pages/settings.jsx:841
+#: src/pages/settings.jsx:864
 msgid "Image description generator"
 msgstr ""
 
-#: src/pages/settings.jsx:847
+#: src/pages/settings.jsx:870
 msgid "Only for new images while composing new posts."
 msgstr ""
 
-#: src/pages/settings.jsx:854
+#: src/pages/settings.jsx:877
 msgid "Note: This feature uses external AI service, powered by <0>img-alt-api</0>. May not work well. Only for images and in English."
 msgstr ""
 
-#: src/pages/settings.jsx:883
+#: src/pages/settings.jsx:906
 msgid "\"Cloud\" import/export for shortcuts settings"
 msgstr ""
 
-#: src/pages/settings.jsx:889
+#: src/pages/settings.jsx:912
 msgid "⚠️⚠️⚠️ Very experimental.<0/>Stored in your own profile’s notes. Profile (private) notes are mainly used for other profiles, and hidden for own profile."
 msgstr ""
 
-#: src/pages/settings.jsx:900
+#: src/pages/settings.jsx:923
 msgid "Note: This feature uses currently-logged-in server API."
 msgstr "Note: This feature uses currently-logged-in server API."
 
-#: src/pages/settings.jsx:917
+#: src/pages/settings.jsx:940
 msgid "Cloak mode <0>(<1>Text</1> → <2>████</2>)</0>"
 msgstr ""
 
-#: src/pages/settings.jsx:927
+#: src/pages/settings.jsx:950
 msgid "Replace text as blocks, useful when taking screenshots, for privacy reasons."
 msgstr ""
 
-#: src/pages/settings.jsx:949
+#: src/pages/settings.jsx:972
 #: src/pages/year-in-posts.jsx:148
 #: src/pages/year-in-posts.jsx:803
 #: src/pages/year-in-posts.jsx:813
 msgid "Year in Posts"
 msgstr "Year in Posts"
 
-#: src/pages/settings.jsx:953
+#: src/pages/settings.jsx:976
 msgid "Install {CLIENT_NAME}"
 msgstr "Install {CLIENT_NAME}"
 
-#: src/pages/settings.jsx:962
+#: src/pages/settings.jsx:985
 msgid "About"
 msgstr ""
 
-#: src/pages/settings.jsx:1001
+#: src/pages/settings.jsx:1008
+msgid "An independent experimental fork of Phanpy."
+msgstr "An independent experimental fork of Phanpy."
+
+#: src/pages/settings.jsx:1012
+msgid "A Mastodon client concept exploring a Google+ inspired layout. It is not affiliated with Google or the original Google+ service."
+msgstr "A Mastodon client concept exploring a Google+ inspired layout. It is not affiliated with Google or the original Google+ service."
+
+#: src/pages/settings.jsx:1023
+msgid "Phanpy+ source repository"
+msgstr "Phanpy+ source repository"
+
+#: src/pages/settings.jsx:1031
+msgid "MIT license"
+msgstr "MIT license"
+
+#: src/pages/settings.jsx:1039
+msgid "Third-party assets and credits"
+msgstr "Third-party assets and credits"
+
+#: src/pages/settings.jsx:1043
+msgid "Based on Phanpy"
+msgstr "Based on Phanpy"
+
+#: src/pages/settings.jsx:1081
 msgid "<0>Built</0> by <1>@cheeaun</1>"
 msgstr ""
 
-#: src/pages/settings.jsx:1030
+#: src/pages/settings.jsx:1110
 msgid "Sponsor"
 msgstr ""
 
-#: src/pages/settings.jsx:1038
+#: src/pages/settings.jsx:1118
 msgid "Donate"
 msgstr "Donate"
 
-#: src/pages/settings.jsx:1054
+#: src/pages/settings.jsx:1134
 msgid "What's new"
 msgstr "What's new"
 
-#: src/pages/settings.jsx:1058
+#: src/pages/settings.jsx:1138
 msgid "Privacy Policy"
 msgstr ""
 
 #. placeholder {0}: WEBSITE.replace(/https?:\/\//g, '').replace(/\/$/, '')
-#: src/pages/settings.jsx:1065
+#: src/pages/settings.jsx:1145
 msgid "<0>Site:</0> {0}"
 msgstr ""
 
 #. placeholder {0}: !__FAKE_COMMIT_HASH__ && ( <span class="ib insignificant"> ( <a href={`https://github.com/cheeaun/phanpy/commit/${__COMMIT_HASH__}`} target="_blank" rel="noopener" > <RelativeTime datetime={new Date(__BUILD_TIME__)} /> </a> ) </span> )
-#: src/pages/settings.jsx:1072
+#: src/pages/settings.jsx:1152
 msgid "<0>Version:</0> <1/> {0}"
 msgstr ""
 
-#: src/pages/settings.jsx:1087
+#: src/pages/settings.jsx:1167
 msgid "Version string copied"
 msgstr ""
 
-#: src/pages/settings.jsx:1090
+#: src/pages/settings.jsx:1170
 msgid "Unable to copy version string"
 msgstr ""
 
 #. Preview of one character, in largest size
 #. Preview of one character, in smallest size
-#: src/pages/settings.jsx:1234
-#: src/pages/settings.jsx:1258
+#: src/pages/settings.jsx:1314
+#: src/pages/settings.jsx:1338
 msgid "A"
 msgstr ""
 
-#: src/pages/settings.jsx:1411
+#: src/pages/settings.jsx:1491
 msgid "Failed to update subscription. Please try again."
 msgstr ""
 
-#: src/pages/settings.jsx:1416
+#: src/pages/settings.jsx:1496
 msgid "Failed to remove subscription. Please try again."
 msgstr ""
 
-#: src/pages/settings.jsx:1423
+#: src/pages/settings.jsx:1503
 msgid "Push Notifications (beta)"
 msgstr ""
 
-#: src/pages/settings.jsx:1445
+#: src/pages/settings.jsx:1525
 msgid "Push notifications are blocked. Please enable them in your browser settings."
 msgstr ""
 
 #. placeholder {0}: [ { value: 'all', label: t`anyone`, }, { value: 'followed', label: t`people I follow`, }, { value: 'follower', label: t`followers`, }, ].map((type) => ( <option value={type.value}>{type.label}</option> ))
-#: src/pages/settings.jsx:1455
+#: src/pages/settings.jsx:1535
 msgid "Allow from <0>{0}</0>"
 msgstr ""
 
-#: src/pages/settings.jsx:1464
+#: src/pages/settings.jsx:1544
 msgid "anyone"
 msgstr ""
 
-#: src/pages/settings.jsx:1468
+#: src/pages/settings.jsx:1548
 msgid "people I follow"
 msgstr ""
 
-#: src/pages/settings.jsx:1472
+#: src/pages/settings.jsx:1552
 msgid "followers"
 msgstr ""
 
-#: src/pages/settings.jsx:1514
+#: src/pages/settings.jsx:1594
 msgid "Follows"
 msgstr ""
 
-#: src/pages/settings.jsx:1522
+#: src/pages/settings.jsx:1602
 msgid "Polls"
 msgstr ""
 
-#: src/pages/settings.jsx:1526
+#: src/pages/settings.jsx:1606
 msgid "Post edits"
 msgstr ""
 
-#: src/pages/settings.jsx:1547
+#: src/pages/settings.jsx:1627
 msgid "Push permission was not granted since your last login. You'll need to <0><1>log in</1> again to grant push permission</0>."
 msgstr ""
 
-#: src/pages/settings.jsx:1563
+#: src/pages/settings.jsx:1643
 msgid "NOTE: Push notifications only work for <0>one account</0>."
 msgstr ""
 
@@ -5168,89 +5225,65 @@ msgstr ""
 msgid "No trending posts."
 msgstr ""
 
-#: src/pages/welcome.jsx:52
-msgid "A minimalistic opinionated Mastodon web client."
-msgstr ""
+#: src/pages/welcome.jsx:39
+msgid "An experimental Mastodon client with a Google+-inspired Masonry feed."
+msgstr "An experimental Mastodon client with a Google+-inspired Masonry feed."
 
-#: src/pages/welcome.jsx:63
+#: src/pages/welcome.jsx:53
 msgid "Log in with Mastodon"
 msgstr ""
 
-#: src/pages/welcome.jsx:69
+#: src/pages/welcome.jsx:59
 msgid "Sign up"
 msgstr ""
 
-#: src/pages/welcome.jsx:76
+#: src/pages/welcome.jsx:66
 msgid "Connect your existing Mastodon/Fediverse account.<0/>Your credentials are not stored on this server."
 msgstr ""
 
-#: src/pages/welcome.jsx:96
-msgid "Screenshot of Phanpy home timeline on mobile device"
-msgstr "Screenshot of Phanpy home timeline on mobile device"
+#: src/pages/welcome.jsx:79
+msgid "A familiar Mastodon client with a different layout"
+msgstr "A familiar Mastodon client with a different layout"
 
-#: src/pages/welcome.jsx:113
-msgid "Screenshot of Phanpy home timeline on tablet device"
-msgstr "Screenshot of Phanpy home timeline on tablet device"
+#: src/pages/welcome.jsx:82
+msgid "Phanpy+ keeps Mastodon at its core and reimagines how your home feed is arranged."
+msgstr "Phanpy+ keeps Mastodon at its core and reimagines how your home feed is arranged."
 
-#: src/pages/welcome.jsx:127
-msgid "Screenshot of Boosts Carousel"
-msgstr ""
+#: src/pages/welcome.jsx:95
+msgid "Google+-inspired Masonry feed"
+msgstr "Google+-inspired Masonry feed"
 
-#: src/pages/welcome.jsx:134
-msgid "Boosts Carousel"
-msgstr ""
+#: src/pages/welcome.jsx:98
+msgid "On desktop, posts flow through two or three columns according to screen width. Existing posts stay in place as more load."
+msgstr "On desktop, posts flow through two or three columns according to screen width. Existing posts stay in place as more load."
 
-#: src/pages/welcome.jsx:137
-msgid "Visually separate original posts and re-shared posts (boosted posts)."
-msgstr ""
+#: src/pages/welcome.jsx:111
+msgid "One column on mobile"
+msgstr "One column on mobile"
+
+#: src/pages/welcome.jsx:114
+msgid "On smaller screens, the home feed returns to a single, readable stream. This responsive layout is separate from Phanpy's multi-column dashboard."
+msgstr "On smaller screens, the home feed returns to a single, readable stream. This responsive layout is separate from Phanpy's multi-column dashboard."
+
+#: src/pages/welcome.jsx:128
+msgid "Your account, your fediverse"
+msgstr "Your account, your fediverse"
+
+#: src/pages/welcome.jsx:131
+msgid "Sign in with an existing Mastodon account and keep using familiar timelines, profiles, conversations, and settings."
+msgstr "Sign in with an existing Mastodon account and keep using familiar timelines, profiles, conversations, and settings."
+
+#: src/pages/welcome.jsx:144
+msgid "Installable PWA"
+msgstr "Installable PWA"
 
 #: src/pages/welcome.jsx:147
-msgid "Screenshot of Catch-up"
-msgstr "Screenshot of Catch-up"
+msgid "Install Phanpy+ on supported devices and share text, links, and media to it from Android apps."
+msgstr "Install Phanpy+ on supported devices and share text, links, and media to it from Android apps."
 
-#: src/pages/welcome.jsx:157
-msgid "A separate timeline for followings. Email-inspired interface to sort and filter posts."
-msgstr "A separate timeline for followings. Email-inspired interface to sort and filter posts."
-
-#: src/pages/welcome.jsx:167
-msgid "Screenshot of nested comments thread"
-msgstr ""
-
-#: src/pages/welcome.jsx:174
-msgid "Nested comments thread"
-msgstr ""
-
-#: src/pages/welcome.jsx:177
-msgid "Effortlessly follow conversations. Semi-collapsible replies."
-msgstr ""
-
-#: src/pages/welcome.jsx:186
-msgid "Screenshot of multi-column UI"
-msgstr ""
-
-#: src/pages/welcome.jsx:193
-msgid "Single or multi-column"
-msgstr ""
-
-#: src/pages/welcome.jsx:196
-msgid "By default, single column for zen-mode seekers. Configurable multi-column for power users."
-msgstr ""
-
-#: src/pages/welcome.jsx:206
-msgid "Screenshot of multi-hashtag timeline with a form to add more hashtags"
-msgstr ""
-
-#: src/pages/welcome.jsx:213
-msgid "Multi-hashtag timeline"
-msgstr ""
-
-#: src/pages/welcome.jsx:216
-msgid "Up to 5 hashtags combined into a single timeline."
-msgstr ""
-
-#: src/pages/welcome.jsx:231
-msgid "<0>Built</0> by <1>@cheeaun</1>. <2>Privacy Policy</2>."
-msgstr ""
+#: src/pages/welcome.jsx:165
+msgid "An independent experimental fork of <0>Phanpy</0>. Not affiliated with Google. Source: <1>Phanpy+</1>. <2>Privacy Policy</2>."
+msgstr "An independent experimental fork of <0>Phanpy</0>. Not affiliated with Google. Source: <1>Phanpy+</1>. <2>Privacy Policy</2>."
 
 #: src/pages/year-in-posts.jsx:83
 msgid "Emoji"

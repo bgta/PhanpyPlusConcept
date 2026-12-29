@@ -1,0 +1,71 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Resolve public URL
+        id: site
+        env:
+          CONFIGURED_WEBSITE: ${{ vars.PHANPY_WEBSITE }}
+        run: |
+          if [[ -n "$CONFIGURED_WEBSITE" ]]; then
+            website="$CONFIGURED_WEBSITE"
+          else
+            repository_name="${GITHUB_REPOSITORY#*/}"
+            website="https://${GITHUB_REPOSITORY_OWNER}.github.io/${repository_name}"
+          fi
+          echo "website=$website" >> "$GITHUB_OUTPUT"
+
+      - name: Build
+        run: npm run build
+        env:
+          PHANPY_CLIENT_NAME: Phanpy+
+          PHANPY_WEBSITE: ${{ steps.site.outputs.website }}
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

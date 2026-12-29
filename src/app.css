@@ -3511,3 +3511,154 @@ body.lowercase-post-text {
     padding-block-start: 0;
   }
 }
+
+/* Phase 1: Google+ inspired Material shell */
+#app-standalone {
+  background-color: var(--bg-faded-color);
+}
+
+.deck > header .header-grid {
+  min-height: 64px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
+  border-bottom: 0;
+}
+
+.timeline:not(.flat) > li {
+  border-radius: 2px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+  background-color: var(--bg-color);
+  margin-bottom: 16px;
+}
+
+.timeline-deck {
+  background-color: var(--bg-faded-color);
+}
+
+#compose-button {
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background-color: var(--google-plus-red);
+  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.23);
+  bottom: 24px;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  inset-inline-end: 24px;
+  inset-inline-end: max(24px, env(safe-area-inset-right));
+}
+
+#compose-button:is(:hover, :focus) {
+  background-color: var(--google-plus-red-active);
+}
+
+/* Phase 2: Google+ inspired profile, notification, and composer surfaces */
+.account-container:not(.mini) {
+  border-radius: 2px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+  background-color: var(--bg-color);
+  margin: 16px;
+  overflow: hidden;
+}
+
+.timeline-start .account-container:not(.mini) {
+  border-radius: 2px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+  margin: 16px;
+}
+
+.account-container:not(.mini) .header-banner {
+  border-radius: 2px 2px 0 0;
+}
+
+#notifications-page .notification {
+  margin: 8px 16px;
+  border-radius: 2px;
+  background-color: var(--bg-color);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+#notifications-page .notification-type {
+  color: var(--google-plus-indigo);
+}
+
+#search-page ul.accounts-list {
+  gap: 8px;
+  padding: 8px 16px;
+}
+
+#search-page ul.accounts-list > li {
+  border-radius: 2px;
+  background-color: var(--bg-color);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+#search-page ul.link-list.hashtag-list li a {
+  border-radius: 2px;
+  background-color: var(--bg-color);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+#compose-container {
+  border-radius: 2px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  background-color: var(--bg-color);
+}
+
+#compose-container .compose-top {
+  border-bottom: var(--hairline-width) solid var(--divider-color);
+}
+
+/* Phase 3: optional desktop Masonry presentation */
+@media (min-width: 1280px) {
+  body.google-plus-masonry #home-page > .timeline-deck.deck {
+    width: min(1100px, calc(100vw - 360px));
+    max-width: calc(100vw - 360px);
+    margin-inline-start: max(320px, calc((100vw - 1100px + 320px) / 2));
+    margin-inline-end: auto;
+  }
+
+  body.google-plus-masonry
+    #home-page
+    > .timeline-deck
+    > ul.timeline-stable-masonry:not(.flat) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 8px;
+    column-gap: 16px;
+    row-gap: 8px;
+    align-items: start;
+    padding-block-start: 28px;
+  }
+
+  body.google-plus-masonry
+    #home-page
+    > .timeline-deck
+    > ul.timeline-stable-masonry:not(.flat)
+    > li {
+    width: auto;
+    min-width: 0;
+    margin: 0;
+    align-self: start;
+  }
+
+  body.google-plus-masonry
+    #home-page
+    > .timeline-deck
+    > ul.timeline-stable-masonry:not(.flat)
+    > li.timeline-item-carousel {
+    grid-column: 1 / -1;
+    max-width: 100%;
+    transform: none;
+  }
+}
+
+@media (min-width: 1600px) {
+  body.google-plus-masonry
+    #home-page
+    > .timeline-deck
+    > ul.timeline-stable-masonry:not(.flat) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

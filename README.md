@@ -1,33 +1,60 @@
 <div align="center">
-  <img src="design/logo-4.svg" width="128" height="128" alt="">
+  <img src="public/logo-plus.svg" width="128" height="128" alt="Phanpy+">
 
-Phanpy
+Phanpy+
 ===
 
-**Minimalistic opinionated Mastodon web client.**
+**Cliente web experimental para Mastodon, inspirado en la interfaz Material de Google+.**
 </div>
 
-![Fancy screenshot](readme-assets/fancy-screenshot.jpg)
+Phanpy+ es un fork de [Phanpy](https://github.com/cheeaun/phanpy) que conserva su cliente Mastodon y su soporte PWA, mientras explora una nueva interfaz inspirada en Google+. `PhanpyPlusConcept` sigue siendo el identificador técnico del proyecto.
 
-**🗣️ Pronunciation**: `/fænpi/` ([`FAN-pee`](https://www.smogon.com/forums/threads/the-official-name-pronunciation-guide.3474941/)) [🔊 Listen](https://www.youtube.com/watch?v=DIUbWe-ysJI)
+El prototipo incluye navegación para Inicio, Explorar, Temas, Personas y Comunidades; un layout Masonry opcional en escritorio; y un Web Share Target para compartir texto, enlaces y archivos desde Android.
 
-This is an alternative web client for [Mastodon](https://joinmastodon.org/).
+### Capturas actuales
 
-- 🏢 **Production**: https://phanpy.social [![Uptime Robot status](https://img.shields.io/uptimerobot/status/m795572454-df4518f96a3784401b550a6c)](https://stats.uptimerobot.com/rVO1RkbwMB)
-  - ![GitHub Release](https://img.shields.io/github/v/release/cheeaun/phanpy)
-  - `production` branch
-  - break less often
-  - slower fixes unless critical
-- 🏗️ **Development**: https://dev.phanpy.social [![Uptime Robot status](https://img.shields.io/uptimerobot/status/m801824077-77302887dc81a5ac4a45e231)](https://stats.uptimerobot.com/rVO1RkbwMB)
-  - ![GitHub last commit (branch)](https://img.shields.io/github/last-commit/cheeaun/phanpy/main)
-  - `main` branch
-  - may see new cool stuff sooner
-  - may break more often
-  - may be fixed much faster too
+Las capturas muestran la interfaz Phanpy+ en escritorio y móvil. Se generaron localmente con publicaciones públicas de `@raul@mastodon.in4matics.cat`, sin credenciales ni tokens reales; aparecen su avatar y sus propias publicaciones de texto, sin medios ni contenido de otros perfiles.
 
-🐘 Follow [@phanpy on Mastodon](https://hachyderm.io/@phanpy) for updates ✨
+![Phanpy+ en escritorio](readme-assets/phanpy-plus-desktop.png)
 
-Everything is designed and engineered following my taste and vision. This is a personal side project for me to learn about Mastodon and experiment with new UI/UX ideas.
+![Phanpy+ en móvil](readme-assets/phanpy-plus-mobile.png)
+
+La referencia a Google+ es únicamente estética: este proyecto no está afiliado con Google ni reutiliza sus marcas o recursos gráficos.
+
+Este fork conserva la licencia MIT y el aviso de copyright de Phanpy en [LICENSE](./LICENSE). Los cambios propios del concepto no eliminan ni sustituyen esos avisos. El nombre y los recursos de Phanpy se atribuyen a su proyecto original; Phanpy+ no es una aplicación oficial ni está afiliada con sus autores.
+
+Los iconos `logo-plus*.svg/png` de este concepto son recursos nuevos, no copias de los logotipos de Google+ o Phanpy. Las capturas mostradas aquí y las imágenes Open Graph se han creado para este concepto; las ilustraciones esquemáticas que siguen en `src/assets/features/` son recursos heredados de Phanpy y se distribuyen con su atribución correspondiente.
+
+Aún no hay una instancia pública de despliegue; el proyecto está en etapa de prototipo.
+
+### Preparar GitHub Pages
+
+El workflow [Deploy to GitHub Pages](.github/workflows/deploy-pages.yml) construye y despliega el sitio al hacer push a `main`, o manualmente desde **Actions → Deploy to GitHub Pages → Run workflow**. Para activarlo:
+
+1. Integra los cambios en la rama `main` y súbelos a GitHub.
+2. En el repositorio, abre **Settings → Pages** y selecciona **GitHub Actions** como origen del despliegue.
+3. El sitio del repositorio se publicará en `https://bgta.github.io/PhanpyPlusConcept/`. No necesita servidor ni secretos de despliegue.
+
+El archivo `.env` es configuración local, está excluido de Git y no se usa en el workflow. Las variables que se compilan en una aplicación estática son visibles públicamente; no pongas credenciales privadas en ellas.
+
+Para usar un dominio propio, define la variable de repositorio `PHANPY_WEBSITE` con la URL pública completa (por ejemplo, `https://phanpy.in4matics.cat`), configura el dominio personalizado en **Settings → Pages** y añade en tu DNS los registros indicados por GitHub Pages. Sin esa variable, el workflow calcula la URL estándar del repositorio. El workflow no publica desde esta rama de trabajo salvo que se lance manualmente eligiéndola.
+
+### Recursos de terceros
+
+- El código y los recursos heredados de [Phanpy](https://github.com/cheeaun/phanpy) conservan su licencia y atribución originales. La pantalla de ajustes mantiene el logotipo original únicamente dentro de esa atribución; el icono de la aplicación es independiente.
+- La página de pruebas (`src/pages/sandbox.jsx`) incluye extractos de vídeo y audio de *Big Buck Bunny*, © 2008 Blender Foundation / www.bigbuckbunny.org, bajo [Creative Commons Attribution 3.0](https://creativecommons.org/licenses/by/3.0/). La atribución se muestra en la propia página; la película y su audio no se relicencian como parte del código MIT.
+- El sandbox carga fotografías remotamente desde [Lorem Picsum](https://picsum.photos/). No se ha localizado en este proyecto una licencia general para las fotografías subyacentes; la página del servicio identifica autores individuales, pero eso no basta para confirmar los derechos de redistribución de cada imagen. Sustituirlas por recursos propios o verificar sus condiciones antes de exponer el sandbox públicamente.
+- `src/assets/powered-by-giphy.svg` es la atribución gráfica de GIPHY. Debe conservarse y utilizarse conforme a las condiciones de la API de GIPHY.
+
+#### Revisión para publicación
+
+La licencia MIT cubre el código del proyecto, pero no concede automáticamente derechos sobre las publicaciones, fotografías, avatares, marcas ni otros contenidos de terceros que aparezcan dentro de capturas.
+
+Las capturas y las imágenes Open Graph muestran el perfil público y publicaciones de texto de `@raul@mastodon.in4matics.cat`, con su autorización para este prototipo. No contienen credenciales, tokens, medios adjuntos ni publicaciones de otras cuentas. Si se reutilizan fuera de este concepto, confirmar de nuevo que el alcance de esa publicación está autorizado.
+
+El código de la aplicación también puede mostrar contenido Mastodon elegido por cada usuario durante su uso; ese contenido llega desde la instancia conectada y no forma parte de los recursos estáticos que se distribuyen con el build.
+
+Esta es una revisión técnica de los recursos localizados, no asesoramiento ni garantía legal. La autorización recibida cubre estas capturas del perfil público de Raúl para este prototipo; no se extiende a otras publicaciones, medios ni usos futuros.
 
 ## Features
 
@@ -56,8 +83,6 @@ Everything is designed and engineered following my taste and vision. This is a p
 <b>User name display</b>
 </summary>
 
-![User name display](readme-assets/user-name-display.jpg)
-
 - On the timeline, the user name is displayed as `[NAME] @[username]`.
 - For the `@[username]`, always exclude the instance domain name.
 - If the `[NAME]` *looks the same* as the `@[username]`, then the `@[username]` is excluded as well.
@@ -66,8 +91,6 @@ Everything is designed and engineered following my taste and vision. This is a p
 <summary>
 <b>Boosts Carousel</b>
 </summary>
-
-![Boosts Carousel](readme-assets/boosts-carousel.jpg)
 
 - From the fetched posts (e.g. 20 posts per fetch), if number of boosts are more than quarter of total posts or more than 3 consecutive boosts, boosts carousel UI will be triggered.
 - If number of boosts are more than 3 quarters of total posts, boosts carousel UI will be slotted at the end of total posts fetched (per "page").
@@ -80,8 +103,6 @@ Everything is designed and engineered following my taste and vision. This is a p
 <b>Thread number badge (e.g. Thread 1/X)</b>
 </summary>
 
-![Thread number badge](readme-assets/thread-number-badge.jpg)
-
 - Check every post for `inReplyToId` from cache or additional API requests, until the root post is found.
 - If root post is found, badge will show the index number of the post in the thread.
 - Limit up to 3 API requests as the root post may be very old or the thread is super long.
@@ -92,8 +113,6 @@ Everything is designed and engineered following my taste and vision. This is a p
 <summary>
 <b>Hashtag stuffing collapsing</b>
 </summary>
-
-![Hashtag stuffing collapsing](readme-assets/hashtag-stuffing-collapsing.jpg)
 
 - First paragraph of post content with more than 3 hashtags will be collapsed to max 3 lines.
 - Subsequent paragraphs after first paragraph with more than 3 hashtags will be collapsed to 1 line.

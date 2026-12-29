@@ -50,6 +50,7 @@ jobs:
         env:
           PHANPY_CLIENT_NAME: Phanpy+
           PHANPY_WEBSITE: ${{ steps.site.outputs.website }}
+          PHANPY_PRIVACY_POLICY_URL: ${{ vars.PHANPY_PRIVACY_POLICY_URL }}
 
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v3

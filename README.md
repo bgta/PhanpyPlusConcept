@@ -35,7 +35,7 @@ El workflow [Deploy to GitHub Pages](.github/workflows/deploy-pages.yml) constru
 2. En el repositorio, abre **Settings → Pages** y selecciona **GitHub Actions** como origen del despliegue.
 3. El sitio del repositorio se publicará en `https://bgta.github.io/PhanpyPlusConcept/`. No necesita servidor ni secretos de despliegue.
 
-El archivo `.env` es configuración local, está excluido de Git y no se usa en el workflow. Las variables que se compilan en una aplicación estática son visibles públicamente; no pongas credenciales privadas en ellas.
+El archivo `.env` es configuración local, está excluido de Git y no se usa en el workflow. Las variables de Actions `PHANPY_WEBSITE` y `PHANPY_PRIVACY_POLICY_URL` se utilizan para los metadatos del dominio y el enlace a la política de privacidad del fork. Las variables que se compilan en una aplicación estática son visibles públicamente; no pongas credenciales privadas en ellas.
 
 Para usar un dominio propio, define la variable de repositorio `PHANPY_WEBSITE` con la URL pública completa (por ejemplo, `https://phanpy.in4matics.cat`), configura el dominio personalizado en **Settings → Pages** y añade en tu DNS los registros indicados por GitHub Pages. Sin esa variable, el workflow calcula la URL estándar del repositorio. El workflow no publica desde esta rama de trabajo salvo que se lance manualmente eligiéndola.
 

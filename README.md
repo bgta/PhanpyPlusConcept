@@ -25,19 +25,21 @@ Este fork conserva la licencia MIT y el aviso de copyright de Phanpy en [LICENSE
 
 Los iconos `logo-plus*.svg/png` de este concepto son recursos nuevos, no copias de los logotipos de Google+ o Phanpy. Las capturas mostradas aquí y las imágenes Open Graph se han creado para este concepto; las ilustraciones esquemáticas que siguen en `src/assets/features/` son recursos heredados de Phanpy y se distribuyen con su atribución correspondiente.
 
-Aún no hay una instancia pública de despliegue; el proyecto está en etapa de prototipo.
+El prototipo se publica en [phanpy.in4matics.cat](https://phanpy.in4matics.cat).
 
 ### Preparar GitHub Pages
 
-El workflow [Deploy to GitHub Pages](.github/workflows/deploy-pages.yml) construye y despliega el sitio al hacer push a `main`, o manualmente desde **Actions → Deploy to GitHub Pages → Run workflow**. Para activarlo:
+El workflow [Deploy to GitHub Pages](.github/workflows/deploy-pages.yml) construye y despliega el sitio al hacer push a `main`, o manualmente desde **Actions → Deploy to GitHub Pages → Run workflow**. El sitio publicado es [phanpy.in4matics.cat](https://phanpy.in4matics.cat); no necesita servidor ni secretos de despliegue.
 
-1. Integra los cambios en la rama `main` y súbelos a GitHub.
-2. En el repositorio, abre **Settings → Pages** y selecciona **GitHub Actions** como origen del despliegue.
-3. El sitio del repositorio se publicará en `https://bgta.github.io/PhanpyPlusConcept/`. No necesita servidor ni secretos de despliegue.
+Para configurar Pages en otro fork, abre **Settings → Pages** y selecciona **GitHub Actions** como origen. El sitio se publicará en `https://<usuario>.github.io/PhanpyPlusConcept/`.
 
 El archivo `.env` es configuración local, está excluido de Git y no se usa en el workflow. Las variables de Actions `PHANPY_WEBSITE` y `PHANPY_PRIVACY_POLICY_URL` se utilizan para los metadatos del dominio y el enlace a la política de privacidad del fork. Las variables que se compilan en una aplicación estática son visibles públicamente; no pongas credenciales privadas en ellas.
 
 Para usar un dominio propio, define la variable de repositorio `PHANPY_WEBSITE` con la URL pública completa (por ejemplo, `https://phanpy.in4matics.cat`), configura el dominio personalizado en **Settings → Pages** y añade en tu DNS los registros indicados por GitHub Pages. Sin esa variable, el workflow calcula la URL estándar del repositorio. El workflow no publica desde esta rama de trabajo salvo que se lance manualmente eligiéndola.
+
+### Sincronización con Phanpy upstream
+
+El workflow [Sync upstream Phanpy](.github/workflows/sync-upstream.yml) comprueba a diario la rama `main` de Phanpy y también se puede ejecutar manualmente desde **Actions**. Si hay commits nuevos, integra `cheeaun/phanpy/main` sobre la versión actual de Phanpy+, y solo crea y fusiona una PR si no hay conflictos y pasan el formato, el build y las pruebas Playwright. Después inicia el despliegue de Pages. Si hay conflictos o falla alguna comprobación, la actualización se detiene sin fusionarse; el error queda en el registro del workflow para resolverlo manualmente.
 
 ### Recursos de terceros
 

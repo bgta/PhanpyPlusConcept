@@ -1,0 +1,129 @@
+name: Sync upstream Phanpy
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: upstream-phanpy-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Prepare upstream merge candidate
+        id: sync
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SYNC_BRANCH: automation/phanpy-upstream-sync
+        run: |
+          git fetch origin main
+          git fetch https://github.com/cheeaun/phanpy.git main
+          upstream_sha="$(git rev-parse FETCH_HEAD)"
+
+          if git ls-remote --exit-code origin "refs/heads/$SYNC_BRANCH" >/dev/null; then
+            git fetch origin "refs/heads/$SYNC_BRANCH:refs/remotes/origin/$SYNC_BRANCH"
+            git switch --create "$SYNC_BRANCH" "origin/$SYNC_BRANCH"
+            git merge --no-edit origin/main
+          else
+            git switch --create "$SYNC_BRANCH" origin/main
+          fi
+
+          if ! git merge-base --is-ancestor "$upstream_sha" origin/main; then
+            git merge --no-edit "$upstream_sha"
+          fi
+
+          if [[ "$(git rev-parse HEAD)" == "$(git rev-parse origin/main)" ]]; then
+            echo "has_changes=false" >> "$GITHUB_OUTPUT"
+            echo "The fork already includes the latest upstream main commit."
+            exit 0
+          fi
+
+          git push origin "HEAD:refs/heads/$SYNC_BRANCH"
+          echo "upstream_sha=$upstream_sha" >> "$GITHUB_OUTPUT"
+          echo "has_changes=true" >> "$GITHUB_OUTPUT"
+
+      - name: Install dependencies
+        if: steps.sync.outputs.has_changes == 'true'
+        run: npm ci
+
+      - name: Check formatting
+        if: steps.sync.outputs.has_changes == 'true'
+        run: npm run formatting-check
+
+      - name: Build
+        if: steps.sync.outputs.has_changes == 'true'
+        run: npm run build
+        env:
+          PHANPY_CLIENT_NAME: Phanpy+
+          PHANPY_WEBSITE: ${{ vars.PHANPY_WEBSITE }}
+          PHANPY_PRIVACY_POLICY_URL: ${{ vars.PHANPY_PRIVACY_POLICY_URL }}
+
+      - name: Install Playwright browser
+        if: steps.sync.outputs.has_changes == 'true'
+        run: npx playwright install --with-deps webkit --only-shell
+
+      - name: Run tests
+        if: steps.sync.outputs.has_changes == 'true'
+        run: npm run test
+
+      - name: Create and merge update pull request
+        if: steps.sync.outputs.has_changes == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SYNC_BRANCH: automation/phanpy-upstream-sync
+          UPSTREAM_SHA: ${{ steps.sync.outputs.upstream_sha }}
+        run: |
+          git fetch origin main
+          if ! git merge-base --is-ancestor origin/main "$SYNC_BRANCH"; then
+            echo "main advanced while the candidate was being tested; refusing to merge an untested result."
+            exit 1
+          fi
+
+          pr_number="$(gh pr list \
+            --head "${GITHUB_REPOSITORY_OWNER}:$SYNC_BRANCH" \
+            --base main \
+            --state open \
+            --json number \
+            --jq '.[0].number // empty')"
+
+          if [[ -z "$pr_number" ]]; then
+            gh pr create \
+              --base main \
+              --head "$SYNC_BRANCH" \
+              --title "Sync Phanpy upstream main" \
+              --body "Automated sync from [cheeaun/phanpy main](https://github.com/cheeaun/phanpy/tree/main) (commit \`$UPSTREAM_SHA\`). The merged candidate passed formatting, build, and Playwright checks before this PR was created."
+            pr_number="$(gh pr list \
+              --head "${GITHUB_REPOSITORY_OWNER}:$SYNC_BRANCH" \
+              --base main \
+              --state open \
+              --json number \
+              --jq '.[0].number')"
+          fi
+
+          gh pr merge "$pr_number" --merge --delete-branch
+
+      - name: Trigger Pages deployment
+        if: steps.sync.outputs.has_changes == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run deploy-pages.yml --ref main

@@ -39,6 +39,8 @@ jobs:
           git fetch origin main
           git fetch https://github.com/cheeaun/phanpy.git main
           upstream_sha="$(git rev-parse FETCH_HEAD)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           if git ls-remote --exit-code origin "refs/heads/$SYNC_BRANCH" >/dev/null; then
             git fetch origin "refs/heads/$SYNC_BRANCH:refs/remotes/origin/$SYNC_BRANCH"
@@ -49,7 +51,20 @@ jobs:
           fi
 
           if ! git merge-base --is-ancestor "$upstream_sha" origin/main; then
-            git merge --no-edit "$upstream_sha"
+            if ! git merge --no-edit "$upstream_sha"; then
+              conflicts="$(git diff --name-only --diff-filter=U)"
+              if [[ "$conflicts" != "src/locales/en.po" ]]; then
+                echo "::error::Upstream merge has conflicts that need manual resolution:"
+                printf '%s\n' "$conflicts"
+                git merge --abort
+                exit 1
+              fi
+
+              echo "Resolving the generated English catalog conflict by regenerating it from the merged sources."
+              git checkout --ours -- src/locales/en.po
+              git add src/locales/en.po
+              git commit --no-edit
+            fi
           fi
 
           if [[ "$(git rev-parse HEAD)" == "$(git rev-parse origin/main)" ]]; then
@@ -58,13 +73,16 @@ jobs:
             exit 0
           fi
 
-          git push origin "HEAD:refs/heads/$SYNC_BRANCH"
           echo "upstream_sha=$upstream_sha" >> "$GITHUB_OUTPUT"
           echo "has_changes=true" >> "$GITHUB_OUTPUT"
 
       - name: Install dependencies
         if: steps.sync.outputs.has_changes == 'true'
         run: npm ci
+
+      - name: Regenerate English message catalog
+        if: steps.sync.outputs.has_changes == 'true'
+        run: npm run messages:extract:clean
 
       - name: Check formatting
         if: steps.sync.outputs.has_changes == 'true'
@@ -93,11 +111,18 @@ jobs:
           SYNC_BRANCH: automation/phanpy-upstream-sync
           UPSTREAM_SHA: ${{ steps.sync.outputs.upstream_sha }}
         run: |
+          if ! git diff --quiet -- src/locales/en.po; then
+            git add src/locales/en.po
+            git commit -m "Refresh English message catalog after upstream sync"
+          fi
+
           git fetch origin main
           if ! git merge-base --is-ancestor origin/main "$SYNC_BRANCH"; then
             echo "main advanced while the candidate was being tested; refusing to merge an untested result."
             exit 1
           fi
+
+          git push origin "HEAD:refs/heads/$SYNC_BRANCH"
 
           pr_number="$(gh pr list \
             --head "${GITHUB_REPOSITORY_OWNER}:$SYNC_BRANCH" \

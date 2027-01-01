@@ -39,7 +39,7 @@ Para usar un dominio propio, define la variable de repositorio `PHANPY_WEBSITE` 
 
 ### Sincronización con Phanpy upstream
 
-El workflow [Sync upstream Phanpy](.github/workflows/sync-upstream.yml) comprueba a diario la rama `main` de Phanpy y también se puede ejecutar manualmente desde **Actions**. Si hay commits nuevos, integra `cheeaun/phanpy/main` sobre la versión actual de Phanpy+, y solo crea y fusiona una PR si no hay conflictos y pasan el formato, el build y las pruebas Playwright. Después inicia el despliegue de Pages. Si hay conflictos o falla alguna comprobación, la actualización se detiene sin fusionarse; el error queda en el registro del workflow para resolverlo manualmente.
+El workflow [Sync upstream Phanpy](.github/workflows/sync-upstream.yml) comprueba a diario la rama `main` de Phanpy y también se puede ejecutar manualmente desde **Actions**. Si hay commits nuevos, integra `cheeaun/phanpy/main` sobre la versión actual de Phanpy+, regenera el catálogo inglés derivado del código y solo crea y fusiona una PR si la integración no presenta otros conflictos y pasan el formato, el build y las pruebas Playwright. Después inicia el despliegue de Pages. Los conflictos en otros archivos o los errores de comprobación detienen la actualización sin fusionarla; el detalle queda en el registro del workflow.
 
 ### Recursos de terceros
 
